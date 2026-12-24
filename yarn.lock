@@ -210,7 +210,7 @@ axios@^1.21.1:
     https-proxy-agent "^5.0.1"
     proxy-from-env "^2.1.0"
 
-base64-js@^1.3.1, base64-js@^1.5.1:
+base64-js@^1.3.1:
   version "1.5.1"
   resolved "https://registry.yarnpkg.com/base64-js/-/base64-js-1.5.1.tgz#1b1b440160a5bf7ad40b650f095963481903930a"
   integrity sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==
@@ -244,12 +244,10 @@ body-parser@^2.3.0:
     raw-body "^3.0.2"
     type-is "^2.1.0"
 
-brotli@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/brotli/-/brotli-2.1.0.tgz#e4a3dc8ca43f14bf569b954ddf8d7f9a5f94cde0"
-  integrity sha512-4KAtOr4Z3jaIQlXy9AeuaVz1vPWTyZ6eiQYu4SsSz6VcUsV6Epz6kA3Vf7eTGTaspaqlnQLBqvkozKP5WyQMZQ==
-  dependencies:
-    base64-js "^1.5.1"
+brotli@^2.2.0:
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/brotli/-/brotli-2.2.0.tgz#dbfd9fe6e81bd48532a090c186e6d28411499c2d"
+  integrity sha512-rgAdFn9g2B2bY1zSaojrjamA6aa7zrt8iFfGr4rziJv6aCg2CT5beDXo15vXv+tM3qRI6kiOPfZOUtfaLCK/8w==
 
 buffer@^5.5.0:
   version "5.7.1"
@@ -487,10 +485,10 @@ express@^5.3.0:
     type-is "^2.1.0"
     vary "^1.1.2"
 
-fflate@^0.8.3:
-  version "0.8.3"
-  resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.8.3.tgz#bc27d8eb30343d4d512abb03480202ce65d825fc"
-  integrity sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==
+fflate@^0.8.3, fflate@^0.8.4:
+  version "0.8.4"
+  resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.8.4.tgz#a30a20ba2cadec377d4a029cb9e530e9af10c880"
+  integrity sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==
 
 finalhandler@^2.1.0:
   version "2.1.1"
@@ -509,16 +507,16 @@ follow-redirects@^1.16.2:
   resolved "https://registry.yarnpkg.com/follow-redirects/-/follow-redirects-1.16.3.tgz#62b60932427f616327014a5e401e8fc5e9027e9b"
   integrity sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==
 
-fontkit@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/fontkit/-/fontkit-3.0.0.tgz#49258db238a3daf2819f110facadb52f79c5c45e"
-  integrity sha512-sjSkmtEw6RYJcvEbd+LHHLp2HFDaXdAia2RTbaGcBu/5QaDhxz35249eH9G07E0PzrtlkPF9FYXHF6YXxcAa1w==
+fontkit@^3.1.1:
+  version "3.1.1"
+  resolved "https://registry.yarnpkg.com/fontkit/-/fontkit-3.1.1.tgz#c9fd809986f481695bee2c6b0f3181a7889304b3"
+  integrity sha512-ztxqBijRfmdAWqz2hNaPxQizUei5PiSBX/wuE9zbBpreOmyUMIyemE74PVjO7uxK5Dly4kTIpddC2fqIwqt+OA==
   dependencies:
-    brotli "^2.1.0"
+    brotli "^2.2.0"
     dfa "^2.0.0"
-    fflate "^0.8.3"
+    fflate "^0.8.4"
     restructure "^3.0.2"
-    unicode-properties "^2.0.1"
+    unicode-properties "^2.0.2"
     unicode-trie "^3.0.0"
 
 form-data@^4.0.6:
@@ -1129,7 +1127,7 @@ type-is@^2.1.0:
     media-typer "^1.1.0"
     mime-types "^3.0.0"
 
-unicode-properties@^2.0.1:
+unicode-properties@^2.0.2:
   version "2.0.2"
   resolved "https://registry.yarnpkg.com/unicode-properties/-/unicode-properties-2.0.2.tgz#c7dbb7cdca5072503218f9e52e823e63f5dd2fe0"
   integrity sha512-7MWOxBC6aT/+xeMKjdnp3GEuAMLmu0uRGD3jAN3PrGnjKynnellVkvQ6OYdeSIBwSdo67+zvgs1//7Qenb9iSA==
