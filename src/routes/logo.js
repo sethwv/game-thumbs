@@ -153,14 +153,14 @@ async function renderMatchupLogo(ctx) {
     const { size, style, useLight, trim, logo } = query;
 
     const styleValue = parseInt(style) || 1;
-    // Styles 1, 5, and 6 have league logo enabled by default
-    const hasLeagueLogoByDefault = styleValue === 1 || styleValue === 5 || styleValue === 6;
+    // Styles 1 and 5 through 7 have league logo enabled by default.
+    const hasLeagueLogoByDefault = styleValue === 1 || (styleValue >= 5 && styleValue <= 7);
 
     const logoOptions = {
         width: DIMENSIONS.LOGO_DEFAULT,
         height: DIMENSIONS.LOGO_DEFAULT,
         style: styleValue,
-        league: (logo === 'true' || (logo !== 'false' && hasLeagueLogoByDefault)) ? league : null,
+        league: (styleValue === 7 || logo === 'true' || (logo !== 'false' && hasLeagueLogoByDefault)) ? league : null,
         useLight: useLight === 'true',
         trim: trim !== 'false',
         mode: resolveRenderMode(leagueObj, query)

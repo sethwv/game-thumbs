@@ -32,9 +32,9 @@ nav_order: 6
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `variant` | string | `light` | Logo variant: `light` or `dark` (league/team only, without `style`) |
-| `style` | integer | 1 | Visual style 1-6 (matchup). For league/team logos, `style=1` generates a compact diagonal split image |
+| `style` | integer | 1 | Visual style 1-7 (matchup). For league/team logos, `style=1` generates a compact diagonal split image |
 | `size` | integer | 1024 | Output size: 256, 512, 1024, or 2048 (matchup, or league/team with `style=1`) |
-| `logo` | boolean | false | Include league logo (matchup only) |
+| `logo` | boolean | varies | Include league logo (matchup only). Defaults to true for styles 1 and 5-7, otherwise false. Style 7 requires it even when `logo=false`. |
 | `trim` | boolean | true | Trim whitespace (matchup, or league/team with `style=1`) |
 | `badge` | string | - | Badge overlay(s), comma-separated (up to 4): keywords (`4K`, `HD`, `ALT`, network, language), rank numbers (`10` or `%2310` renders `#10`), optional `@tl`/`@tr`/`@bl`/`@br` position suffix (matchup only). See [Badge Overlays](thumb.html#badge-overlays) |
 | `winner` | string | - | Winning team identifier - displays losing team in greyscale (matchup only) |
@@ -58,6 +58,9 @@ nav_order: 6
 | **4: Square Badges** | Square badges with team colors, league logo overlays bottom. | [![Style 4](https://game-thumbs.swvn.io/nhl/oilers/flames/logo?style=4&logo=true)](https://game-thumbs.swvn.io/nhl/oilers/flames/logo?style=4&logo=true) |
 | **5: Circle with League Logo Left** | Circular badges with league logo on left side (white background, requires league logo). | [![Style 5](https://game-thumbs.swvn.io/nhl/canucks/jets/logo?style=5&logo=true)](https://game-thumbs.swvn.io/nhl/canucks/jets/logo?style=5&logo=true) |
 | **6: Square with League Logo Left** | Square badges with league logo on left side (white background, requires league logo). | [![Style 6](https://game-thumbs.swvn.io/mls/toronto-fc/montreal/logo?style=6&logo=true)](https://game-thumbs.swvn.io/mls/toronto-fc/montreal/logo?style=6&logo=true) |
+| **7: League Centerpiece** | League logo above team logos with angled team-color panels (requires league logo). | `/nhl/leafs/canadiens/logo?style=7` |
+
+Style 7 fills the entire square, so `trim` does not change its dimensions. Its league logo is required and cannot be hidden with `logo=false`.
 
 ---
 

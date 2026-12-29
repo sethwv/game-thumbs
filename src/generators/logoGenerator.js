@@ -45,17 +45,74 @@ async function generateLogo(teamA, teamB, options = {}) {
         case 6:
             logoBuffer = await generateSquareBadgesWithLeague(teamA, teamB, width, height, league, useLight, mode);
             break;
+        case 7:
+            logoBuffer = await generateFullSquare(teamA, teamB, width, height, league, useLight, mode);
+            break;
         default:
-            throw new Error(`Unknown logo style: ${style}. Valid styles are 1 (split), 2 (side-by-side), 3 (circle badges), 4 (square badges), 5 (circle badges with league), or 6 (square badges with league)`);
+            throw new Error(`Unknown logo style: ${style}. Valid styles are 1 through 7`);
     }
 
     // Apply trim if requested
-    if (trim) {
+    if (trim && style !== 7) {
         // Don't cache the final composed output trim
         logoBuffer = await trimImage(logoBuffer, false);
     }
 
     return logoBuffer;
+}
+
+// Square layout with a prominent league logo above the team logos.
+async function generateFullSquare(teamA, teamB, width, height, league, useLight, mode) {
+    if (!league || !(league.logoUrl || league.logoUrlAlt)) {
+        throw new Error('League logo is required for style 7');
+    }
+    const canvas = createCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+    const { colorA, colorB } = adjustColors(teamA, teamB);
+
+    ctx.fillStyle = '#20242b';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = colorA;
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.32);
+    ctx.lineTo(width * 0.5, height * 0.55);
+    ctx.lineTo(width * 0.5, height);
+    ctx.lineTo(0, height);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = colorB;
+    ctx.beginPath();
+    ctx.moveTo(width, height * 0.32);
+    ctx.lineTo(width * 0.5, height * 0.55);
+    ctx.lineTo(width * 0.5, height);
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fill();
+
+    const size = Math.min(width, height) * 0.38;
+    const slots = [
+        { team: teamA, color: colorA, x: width * 0.25 - size / 2, y: height * 0.70 - size / 2 },
+        { team: teamB, color: colorB, x: width * 0.75 - size / 2, y: height * 0.70 - size / 2 }
+    ];
+    if (!teamA.skipLogos && !teamB.skipLogos) {
+        for (const slot of slots) {
+            if (mode === 'name') {
+                drawTeamNameCard(ctx, { text: slot.team.fullName || slot.team.name, color: '#ffffff', x: slot.x, y: slot.y, boxSize: size });
+            } else {
+                const url = useLight ? slot.team.logo : await selectBestLogo(slot.team, slot.color);
+                if (!url) throw new Error('Both teams must have logos');
+                const image = await loadProcessedLogo(url);
+                drawLogoWithShadow(ctx, image, slot.x, slot.y, size);
+            }
+        }
+    }
+
+    const image = await loadProcessedLogo(league.logoUrl || league.logoUrlAlt, { svgSupport: true });
+    const logoSize = Math.min(width, height) * 0.34;
+    const x = (width - logoSize) / 2;
+    const y = height * 0.08;
+    drawCenteredLogo(ctx, image, x, y, logoSize, 'logoDropSoft');
+    return canvas.toBuffer('image/png');
 }
 
 // ------------------------------------------------------------------------------
