@@ -89,7 +89,7 @@ async function generateFullSquare(teamA, teamB, width, height, league, useLight,
     ctx.closePath();
     ctx.fill();
 
-    const size = Math.min(width, height) * 0.38;
+    const size = Math.min(width, height) * 0.34;
     const slots = [
         { team: teamA, color: colorA, x: width * 0.25 - size / 2, y: height * 0.70 - size / 2 },
         { team: teamB, color: colorB, x: width * 0.75 - size / 2, y: height * 0.70 - size / 2 }
@@ -108,9 +108,9 @@ async function generateFullSquare(teamA, teamB, width, height, league, useLight,
     }
 
     const image = await loadProcessedLogo(league.logoUrl || league.logoUrlAlt, { svgSupport: true });
-    const logoSize = Math.min(width, height) * 0.34;
+    const logoSize = Math.min(width, height) * 0.30;
     const x = (width - logoSize) / 2;
-    const y = height * 0.08;
+    const y = height * 0.25 - logoSize / 2;
     drawCenteredLogo(ctx, image, x, y, logoSize, 'logoDropSoft');
     return canvas.toBuffer('image/png');
 }
