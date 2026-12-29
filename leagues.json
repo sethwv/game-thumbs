@@ -219,6 +219,24 @@
       }
     ]
   },
+  "one-championship": {
+    "name": "ONE Championship",
+    "aliases": [
+      "one",
+      "onefc",
+      "one-fc"
+    ],
+    "providers": [
+      {
+        "thesportsdbathlete": {
+          "sport": "Fighting",
+          "preferredTeams": ["ONE Championship"],
+          "leagueId": "4495",
+          "leagueName": "ONE"
+        }
+      }
+    ]
+  },
   "boxing": {
     "name": "Boxing",
     "logoUrl": "./assets/BOXING.png",

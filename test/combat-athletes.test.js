@@ -18,6 +18,23 @@ async function main() {
         assert.strictEqual(await provider.getLeagueLogoUrl(league), league.logoUrl);
     }
 
+    const one = await findLeague('one-championship');
+    assert(one);
+    for (const alias of ['one', 'onefc', 'one-fc']) {
+        assert.strictEqual(await findLeague(alias), one);
+    }
+    assert.strictEqual(provider.getLeagueConfig(one).sport, 'Fighting');
+    const originalFetchLeagueData = provider.fetchLeagueData;
+    try {
+        provider.fetchLeagueData = async (_league, leagueId) => {
+            assert.strictEqual(leagueId, '4495');
+            return { strBadge: 'one-badge.png' };
+        };
+        assert.strictEqual(await provider.getLeagueLogoUrl(one), 'one-badge.png');
+    } finally {
+        provider.fetchLeagueData = originalFetchLeagueData;
+    }
+
     const player = (name, team, id = team) => ({
         idPlayer: id, strPlayer: name, strTeam: team, strSport: 'Fighting',
         strCutout: `${id}.png`, strThumb: `${id}-thumb.png`
@@ -31,6 +48,9 @@ async function main() {
     assert.strictEqual(result.logo, 'new.png');
     assert.strictEqual(result.logoAlt, 'new-thumb.png');
     assert.strictEqual((await provider.resolveTeam(aew, 'Cody Rhodes')).id, 'old');
+
+    candidates = [player('Demetrious Johnson', 'Muay Thai', 'other'), player('Demetrious Johnson', 'ONE Championship Mens', 'one')];
+    assert.strictEqual((await provider.resolveTeam(one, 'Demetrious Johnson')).id, 'one');
 
     candidates = [player('Mike Perry', 'MVP MMA Welterweight')];
     assert.strictEqual((await provider.resolveTeam(bkfc, 'Mike Perry')).fullName, 'Mike Perry');

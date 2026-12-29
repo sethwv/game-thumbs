@@ -87,7 +87,7 @@ Game Thumbs uses a modular provider architecture to fetch team and athlete data 
 
 ### TheSportsDB Athlete Provider
 
-**Leagues**: Boxing  
+**Leagues**: Boxing, WWE, AEW, BKFC, ONE Championship  
 **Type**: Athlete-based sports (individual / combat sports ESPN does not carry)  
 **API**: `thesportsdb.com/api/v1` (public test key `123`, or a configured key via `THESPORTSDB_API_KEY`)
 **Features**:

@@ -179,7 +179,7 @@ GET /iihf/canada/usa/thumb
 Game Thumbs supports **athlete-based** combat sports and individual sports where athletes are treated as "teams" for matchup generation.
 
 {: .important }
-> **Feature Flag Required:** The ESPN MMA leagues below require `LEAGUES_ENABLE_MMA=true`. Boxing, WWE, AEW and BKFC do not require this flag. See [Docker Setup - League Feature Flags](docker.html#league-feature-flags) for details.
+> **Feature Flag Required:** The ESPN MMA leagues below require `LEAGUES_ENABLE_MMA=true`. Boxing, WWE, AEW, BKFC and ONE Championship do not require this flag. See [Docker Setup - League Feature Flags](docker.html#league-feature-flags) for details.
 
 ### Mixed Martial Arts (MMA)
 
@@ -196,14 +196,15 @@ GET /pfl/kayla-harrison/larissa-pacheco/logo
 GET /bellator/ryan-bader/corey-anderson/cover
 ```
 
-### Wrestling and bare-knuckle fighting
+### Wrestling, bare-knuckle fighting and ONE Championship
 
-WWE (`wwe`), All Elite Wrestling (`aew`) and Bare Knuckle Fighting Championship (`bkfc`) use TheSportsDB athlete search. Use full names for the most reliable results:
+WWE (`wwe`), All Elite Wrestling (`aew`), Bare Knuckle Fighting Championship (`bkfc`) and ONE Championship (`one-championship`) use TheSportsDB athlete search. Use full names for the most reliable results:
 
 ```
 GET /wwe/Cody%20Rhodes/Roman%20Reigns/thumb
 GET /aew/Kenny%20Omega/Jon%20Moxley/cover
 GET /bkfc/Mike%20Perry/Conor%20McGregor/thumb
+GET /one-championship/Demetrious%20Johnson/Christian%20Lee/thumb
 GET /wwe/Cody%20Rhodes+Roman%20Reigns/Jon%20Moxley/thumb
 ```
 
